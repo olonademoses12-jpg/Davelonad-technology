@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090D16">
+    <meta name="description" content="Browse smartphones, laptops, tablets, smartwatches, audio gear, and power banks from Davelonad Technology in Ikeja, Lagos. Ask for live prices on WhatsApp 09058202391.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gadget Catalog | Davelonad Technology, Ikeja, Lagos">
+    <meta property="og:description" content="Browse smartphones, laptops, tablets, smartwatches, audio gear, and power banks in Ikeja, Lagos. Ask for live prices on WhatsApp 09058202391.">
+    <meta property="og:image" content="images/davelonad_hero_new.png">
+
+    <title>Gadget Catalog | Davelonad Technology, Ikeja, Lagos</title>
+    <link rel="icon" type="image/png" href="images/davelonad_logo_clean.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="products.css">
+</head>
+<body data-page="products">
+
+    <!-- HEADER -->
+    <header class="header" id="site-header">
+        <div class="site-container header-inner">
+            <a href="index.html" class="logo" aria-label="Davelonad Technology Home">
+                <span class="logo-icon">
+                    <img src="images/davelonad_logo_clean.png" alt="Davelonad Technology logo">
+                </span>
+                <span class="logo-text-group">
+                    <span class="logo-text">DAVELONAD</span>
+                    <span class="logo-highlight">TECHNOLOGY</span>
+                </span>
+            </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#collections" class="nav-link">Collections</a>
+                <a href="products.html" class="nav-link active">Products</a>
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="https://wa.me/2349058202391" target="_blank" rel="noopener noreferrer" class="mobile-nav-cta">WhatsApp Us →</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cart-trigger" id="cart-trigger" aria-label="Open enquiry bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-label">Enquiry Bag</span>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+
+                <a href="https://wa.me/2349058202391" target="_blank" rel="noopener noreferrer" class="header-btn">
+                    Order via WhatsApp <span>→</span>
+                </a>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- CATALOG HEADER & INTERACTIVE TOOLBAR -->
+        <section class="catalog-hero" id="collections">
+            <div class="site-container">
+                <div class="section-heading">
+                    <span class="section-tag">PRODUCT CATALOG</span>
+                    <h1>Browse Hardware &amp; Gear</h1>
+                    <p>
+                        Filter by category, search by model or spec, inspect device details, and send your selection straight to WhatsApp on <strong>09058202391</strong> for live pricing.
+                    </p>
+                </div>
+
+                <!-- Search & Sort Controls -->
+                <div class="catalog-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="catalog-search" placeholder="Search iPhone 18, Galaxy S26, Pixel 11, MacBook, ThinkPad..." aria-label="Search products">
+                        <button type="button" id="clear-search" class="clear-search-btn" aria-label="Clear search" hidden>
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <label for="catalog-sort" class="sr-only">Sort products</label>
+                        <select id="catalog-sort" class="sort-select" aria-label="Sort products">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="brand">Group by Brand / Category</option>
+                            <option value="name-asc">Name: A – Z</option>
+                            <option value="name-desc">Name: Z – A</option>
+                        </select>
+                        <span class="results-count" id="results-count">Showing all products</span>
+                    </div>
+                </div>
+
+                <!-- Quick Brand & Model Shortcuts -->
+                <div class="quick-tags-row" id="quick-search-tags" aria-label="Popular searches">
+                    <span class="quick-tags-label">Popular:</span>
+                    <button type="button" class="quick-tag-chip" data-quick-search="Apple">Apple</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="Samsung">Samsung</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="Pixel">Pixel</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="MacBook">MacBook</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="ThinkPad">ThinkPad</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="Watch">Watch</button>
+                    <button type="button" class="quick-tag-chip" data-quick-search="Ultra">Ultra</button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="product-filters" id="catalog-filters" role="tablist" aria-label="Product categories">
+                    <!-- Populated dynamically from products-data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC CATALOG RESULTS -->
+        <section class="product-collection">
+            <div class="site-container">
+                <div class="active-category-banner" id="active-category-banner">
+                    <div>
+                        <h2 id="active-category-title">All Products</h2>
+                        <p id="active-category-desc">Browse all flagship smartphones, laptops, and verified workspace accessories.</p>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="catalog-grid">
+                    <!-- Populated dynamically by script.js -->
+                </div>
+
+                <div class="empty-state" id="catalog-empty" hidden>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>No matching products found</h3>
+                    <p>Try a different model name or reset your category filter.</p>
+                    <button type="button" class="primary-btn" id="reset-filters-btn">Show All Products</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="main-footer" id="contact">
+        <div class="site-container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h2><span class="footer-span">DAVELONAD</span><br><span class="spann">TECHNOLOGY</span></h2>
+                    <p>
+                        Quality-tested laptops, flagship smartphones, wearables, and workspace hardware—backed by direct support.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/2349058202391" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:+2349058202391" aria-label="Call 09058202391">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        <a href="products.html" aria-label="Browse Products">
+                            <i class="fa-solid fa-store"></i>
+                        </a>
+                        <a href="about.html" aria-label="About Us">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Our Products</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="products.html#smartphones">Smartphones</a></li>
+                        <li><a href="products.html#laptops">Laptops</a></li>
+                        <li><a href="products.html#tablets">Tablets</a></li>
+                        <li><a href="products.html#accessories">Computer Accessories</a></li>
+                        <li><a href="products.html#smartwatches">Smartwatches</a></li>
+                        <li><a href="products.html#audio">Headphones &amp; Earbuds</a></li>
+                        <li><a href="products.html#power">Power Banks</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Get In Touch</h3>
+                    <p>Serving Ikeja, Lagos, Nigeria. Questions about specs, availability, or pricing? Reach us directly:</p>
+                    <p class="footer-phone">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+2349058202391">09058202391</a>
+                    </p>
+                    <a href="https://wa.me/2349058202391?text=Hello%20Davelonad%20Technology%2C%20I%20would%20like%20to%20make%20an%20enquiry." class="footer-whatsapp" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Chat With Us
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Davelonad Technology. All Rights Reserved.</p>
+                <p>Designed by <span>MOSES OLONADE</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

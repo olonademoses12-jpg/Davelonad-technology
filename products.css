@@ -1,0 +1,214 @@
+/* =========================================================
+   PRODUCTS PAGE — INTERACTIVE CATALOG TOOLBAR & GRID
+   ========================================================= */
+
+.catalog-hero {
+    padding: 54px 0 24px;
+}
+
+.catalog-hero .section-heading {
+    margin-bottom: 32px;
+}
+
+.catalog-toolbar {
+    background: var(--surface-color);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-card);
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 300px;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i.fa-magnifying-glass {
+    position: absolute;
+    left: 14px;
+    color: var(--muted-color);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px 38px 11px 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--background-color);
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.search-box input:focus {
+    border-color: var(--secondary-color);
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--muted-color);
+    cursor: pointer;
+    padding: 6px;
+}
+
+.clear-search-btn:hover {
+    color: #ffffff;
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.sort-select {
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--background-color);
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.sort-select:focus {
+    border-color: var(--secondary-color);
+}
+
+.results-count {
+    font-size: 13px;
+    color: var(--muted-color);
+    white-space: nowrap;
+}
+
+.quick-tags-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
+
+.quick-tags-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-color);
+    margin-right: var(--space-1);
+}
+
+.quick-tag-chip {
+    background: var(--surface-1);
+    color: var(--muted-color);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.quick-tag-chip:hover,
+.quick-tag-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--border-accent);
+    color: var(--text-color);
+}
+
+.product-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.filter-count {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+}
+
+.filter-btn.active .filter-count {
+    background: rgba(4, 16, 33, 0.18);
+}
+
+.product-collection {
+    padding: 20px 0 84px;
+}
+
+.active-category-banner {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.active-category-banner h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.active-category-banner p {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 64px 20px;
+    background: var(--surface-color);
+    border: 1px dashed var(--border-accent);
+    border-radius: var(--radius-lg);
+}
+
+.empty-state i {
+    font-size: 38px;
+    color: var(--secondary-color);
+    margin-bottom: 14px;
+}
+
+.empty-state h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted-color);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .catalog-hero {
+        padding-top: 34px;
+    }
+
+    .product-filters {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+    }
+}
